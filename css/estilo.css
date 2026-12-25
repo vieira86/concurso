@@ -53,3 +53,6 @@ footer{background:var(--tapete);color:#fff;padding:30px 0;font-size:15px}footer 
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 .base{border:0;border-left:4px solid var(--linha);padding:4px 0 4px 16px;margin:0 0 14px;max-width:74ch}.base summary{font-size:16px}
+.recado{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--tinta);color:var(--fundo);padding:12px 20px;border-radius:4px;margin:0;z-index:9;width:max-content;max-width:calc(100% - 32px)}
+.abre .porprova{max-width:none;text-align:center;font-size:15px;margin:12px 0 0;line-height:1.6}
+.pq{display:none}@media(max-width:600px){.pq{display:inline}.gr{display:none}}

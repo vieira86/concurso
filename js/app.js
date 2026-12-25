@@ -39,11 +39,10 @@ const pct=(a,b)=>b?Math.round(100*a/b):0,sinal=n=>String(n).replace('-','−');
 // Critério do edital: certa +1, errada −1, em branco 0
 const cespe=ls=>{const k=conta(ls),n=k.c+k.e;return{n,v:pct(k.c-k.e,n)}};
 function placar(N){const k=conta(itens),n=k.c+k.e,t=(x,y,z,c,b,m='middle')=>`<text x="${x}" y="${y}" text-anchor="${m}" font-family="Archivo,sans-serif" font-size="${z}" font-weight="${b}" fill="${c}">`;
-  if(!n)return t(420,372,22,'#fff',700)+`${N} questões</text>`+t(420,398,16,'#fff',400)+'Responda para ver sua nota</text>';
-  const a=pct(k.c,n);
+  const a=pct(k.c,n),er=n?100-a:0;
   const nota='Nota Cebraspe: '+sinal(cespe(itens).v)+'%</text>';
-  return'<g class="gr">'+t(360,346,40,'#6fe3a6',750)+a+'%</text>'+t(360,367,16,'#fff',500)+'acertos</text>'+t(480,346,40,'#ff9d8a',750)+(100-a)+'%</text>'+t(480,367,16,'#fff',500)+'erros</text>'+t(420,396,18,'#ffc928',700)+nota+t(420,417,14,'#fff',400)+'certas menos erradas</text></g>'
-    +'<g class="pq">'+t(368,350,42,'#6fe3a6',750)+a+'%</text>'+t(364,376,25,'#fff',500)+'acertos</text>'+t(472,350,42,'#ff9d8a',750)+(100-a)+'%</text>'+t(476,376,25,'#fff',500)+'erros</text>'+t(420,412,27,'#ffc928',700)+nota+'</g>'}
+  return'<g class="gr">'+t(360,346,40,'#6fe3a6',750)+a+'%</text>'+t(360,367,16,'#fff',500)+'acertos</text>'+t(480,346,40,'#ff9d8a',750)+er+'%</text>'+t(480,367,16,'#fff',500)+'erros</text>'+t(420,396,18,'#ffc928',700)+nota+t(420,417,14,'#fff',400)+'certas menos erradas</text></g>'
+    +'<g class="pq">'+t(368,350,42,'#6fe3a6',750)+a+'%</text>'+t(364,376,25,'#fff',500)+'acertos</text>'+t(472,350,42,'#ff9d8a',750)+er+'%</text>'+t(476,376,25,'#fff',500)+'erros</text>'+t(420,412,27,'#ffc928',700)+nota+'</g>'}
 function plenario(){const N=itens.length,F=11,r0=150,r1=400,raios=[...Array(F)].map((_,i)=>r0+i*(r1-r0)/(F-1)),soma=raios.reduce((a,b)=>a+b);
   let pts=[];raios.forEach((r,i)=>{const n=i===F-1?N-pts.length:Math.round(N*r/soma);for(let j=0;j<n;j++)pts.push([Math.PI-Math.PI*j/(n-1),r])});
   pts.sort((a,b)=>b[0]-a[0]||a[1]-b[1]);
